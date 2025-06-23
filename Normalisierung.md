@@ -25,35 +25,37 @@ In der Beispieltabelle widersprechen sich die Postleitzahlen. Es ist unklar, wel
 
 [CD Tabelle](https://bkborken-my.sharepoint.com/:i:/g/personal/stefan_baeumer_berufskolleg-borken_de/EQDRUZ9-FQpIjIeuEHZLgt0BAyvnqDeVFnef2SX0BO7dZQ?e=ULgRYK)
 
-![image](https://github.com/user-attachments/assets/2da80335-35c3-443d-a813-4d0d6d9485b6)
+![
+## image](https://github.com/user-attachments/assets/2da80335-35c3-443d-a813-4d0d6d9485b6)
 
 ## Die Daten werden nun schrittweise für die Datenbank aufbereitet.
+* Die Daten werden in die erste Normalform (1NF) gebracht
+* Die Daten werden in die zweite Normalform (2NF) gebracht
+* Die Daten werden in die dritte Normalform (3NF) gebracht
 
-1. Die Daten werden in die erste Normalform (1NF) gebracht
-2. Die Daten werden in die zweite Normalform (2NF) gebracht
-3. Die Daten werden in die dritte Normalform (3NF) gebracht
+Es gilt: Eine Tabelle ist in 3NF, wenn Sie die Forderungen der 3NF erüllt und bereits in 2NF ist. Eine Tabelle ist in 2NF, wenn Sie die Forderungen der 2NF erüllt und bereits in 1NF ist.
 
-Es gilt: 
-Eine Tabelle ist in 3NF, wenn sie die Forderungen der 3NF erfüllt haben und bereits in 2NF ist.
+## Forderungen der 1NF nach Codd
+* Jede Zeile muss eindeutig identifizierbar sein. Das geschieht durch einen Primärschlüssel (primary key; PK)
+* Werte in Zellen müssen atomar sein. D.h. nicht weiter teilbar.
+* keine Listen oder Tabellen oder Aufzählungen in einer Zelle. Keine mehrfach vorkommenden Spalten.
 
-Eine Tabelle ist in 2NF, wenn sie die Forderungen der 2NF erfüllt haben und bereits in 1NF ist.
+### Wir bringen die CD-Sammlung in Schritt 1 nach 1NF
 
+Problem #1: Die Liednamen werden hier aufgezählt Problem #2: Zeilen müssen eindeutig identifizierbar sein.
 
-## Forderungen der 1NF
-
-* Es dürfen keine mehrfach auftretenden Spalten
-* Jede Zelle enthält genau einen einzelnen, unteilbaren Wert
-* Jede Zeile ist eindeutig identifizierbar, meist durch einen Primärschlüssel.
-
-### Wir Bringen die CD-Sammlung in Schritt 1 nach 1NF
-
-Problem #1: Die Liednamen werden hier aufgezählt.
-
-Lösung: Die Aufzählung wird aufgelöst, indem für jedes leid eine weitere Zeile hinzugefügt wird
-
+Lösung #1: Die Aufzählung wird aufgelöst, indem für jedes Lied eine weitere Zeile hinzugefügt wird. Lösung #2: Künstername + CDTitel + Liedname werden zum zusammengesetzten PK.
 ```
-(Künstlername, Geburtsdatum, CDTitel, Label, Land, Liedname, Spieldauer)
+| **Künstlername** | Geburtsdatum | **CDTitel** | Label | LandKürzel | Land      | **Liedname**          | Spieldauer |
+| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Black Magic Woman     | 56:32      |
+| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Europa                | 56:32      |
+| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Aqua Marine           | 56:32      |
+usw.
+```     
+CD-Sammlung (Künstlername, Geburtsdatum, CDTitel, Label, LandKürzel, Land, Liedname, Spieldauer)
 
-CD Sammlung (Künstlername, Geburtsdatum, CDTitel, Label, Land, Liedname, Spieldauer)
-```
+## Forderungen der 2NF nach Codd
+* Tabelle muss bereits in 1NF sein
+* Alle Nichtschlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein.
 
+### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
