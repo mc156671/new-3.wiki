@@ -46,10 +46,10 @@ Problem #1: Die Liednamen werden hier aufgezählt Problem #2: Zeilen müssen ein
 
 Lösung #1: Die Aufzählung wird aufgelöst, indem für jedes Lied eine weitere Zeile hinzugefügt wird. Lösung #2: Künstername + CDTitel + Liedname werden zum zusammengesetzten PK.
 ```
-| **Künstlername** | Geburtsdatum | **CDTitel** | Label | LandKürzel | Land      | **Liedname**          | Spieldauer |
-| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Black Magic Woman     | 56:32      |
-| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Europa                | 56:32      |
-| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Aqua Marine           | 56:32      |
+1NF_| **Künstlername** | Geburtsdatum | **CDTitel** | Label | LandKürzel | Land      | **Liedname**          | Spieldauer |
+1NF_| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Black Magic Woman     | 56:32      |
+1NF_| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Europa                | 56:32      |
+1NF_| Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Aqua Marine           | 56:32      |
 usw.
 ```     
 CD-Sammlung (Künstlername, Geburtsdatum, CDTitel, Label, LandKürzel, Land, Liedname, Spieldauer)
@@ -59,3 +59,32 @@ CD-Sammlung (Künstlername, Geburtsdatum, CDTitel, Label, LandKürzel, Land, Lie
 * Alle Nichtschlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein.
 
 ### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
+
+Für jedes Nichtschlüsselattribut wird die Frage gestellt: "Können Sie mir den Wert nennen, wenn ich nur einen Teil des zusammengesetzten Primärschlüssels gebe?"
+
+Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'Santana' gebe? Antwort: "Ja." --> Also hängt das Geburtsdatum nur vom Künstlernamen ab.
+
+Wenn die Antwort "Ja." ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
+```
+2NF_CD-Sammlung (**Künstlername**, **CDTitel**, **Liedname**)
+
+2NF_Künstler (**Künstlername**, Geburtsdatum)
+
+2NF_KünstlerCD (**Künstlername**, **CDTitel**, Label, LandKürzel, Land, Spieldauer)
+```
+## Forderungen der 3NF nach Codd
+
+* Tabelle muss bereits in 2NF sein.
+* Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
+
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?
+
+Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?
+
+```
+3NF_CD-Sammlung (**Künstlername**, **CDTitel**, **Liedname**)
+
+3NF_Künstler (**Künstlername**, Geburtsdatum)
+
+KünstlerCD (**Künstlername**, **CDTitel**, Label, LandKürzel, Land, Spieldauer)
+```
